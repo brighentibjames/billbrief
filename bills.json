@@ -1,5 +1,74 @@
 [
  {
+  "slug": "epic-act-2025",
+  "title": "Ensuring Pathways to Innovative Cures (EPIC) Act of 2025",
+  "bill_number": "S. 832",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "health",
+  "status": "In committee",
+  "one_sentence_summary": "Would give pill-type drugs the same waiting period before Medicare price negotiation that biologic drugs already get.",
+  "summary_60s": "Since the Inflation Reduction Act of 2022, Medicare can negotiate prices for some high-cost brand-name drugs. The wait depends on the type of drug. Small-molecule drugs, which include most pills, can be picked for negotiation 7 years after approval. Biologics, which are made from living cells, must reach 11 years. Negotiated prices start about two years later. This bill would make both wait 11 years, starting with prices that take effect in 2028. Critics of the current gap call it the “pill penalty.” A House bill, H.R. 1492, makes the same change but would apply it back to the start of the program.",
+  "what_it_changes": "Small-molecule drugs would need 11 years on the market, up from 7, before Medicare could pick them for negotiation\nNegotiated prices for those drugs would start about 13 years after approval instead of about 9\nThe change would start with prices taking effect in 2028. The rules for 2026 and 2027 would stay the same\nBiologics would keep their current 11-year wait",
+  "who_it_affects": "People with Medicare who take brand-name drugs\nMedicare and the taxpayers who help fund it\nCompanies that develop small-molecule drugs, and their investors\nPatients who could benefit from new uses of existing drugs",
+  "stage": "committee",
+  "timeline": "March 4, 2025 | Introduced in Senate\nMarch 4, 2025 | Read twice and referred to the Committee on Finance.",
+  "arguments_for": "The current gap may steer companies toward biologics, even though one study found both types bring similar health gains and small-molecule drugs cost less\nCompanies often test a drug for new uses after approval. A shorter wait leaves less time to earn back the cost of those trials\nCancer drug trials fell more for small-molecule drugs than for biologics after the 2022 law\nA review found little evidence that biologics need longer protection than small-molecule drugs",
+  "arguments_against": "Medicare would have to wait four more years to negotiate many high-cost drugs, which could reduce its savings\nTop-selling small-molecule drugs had already earned about 73% of their first 13 years of value by year 9\nThe gap could be closed the other way, by shortening the wait for biologics, which would allow more negotiation instead of less\nThe drop in trials does not prove the law caused it, and long-term effects are not yet known",
+  "studies": [
+   {
+    "title": "Early impact of the Inflation Reduction Act on small molecule vs biologic post-approval oncology trials",
+    "author": "Zheng, H., Patterson, J. A., & Campbell, J. D.",
+    "year": 2025,
+    "source_type": "Journal article, Health Affairs Scholar",
+    "key_finding": "After the 2022 law, new company-funded trials of already approved cancer drugs fell 45.3% for small-molecule drugs and 32.5% for biologics. The authors say more research is needed to show cause. They work for the National Pharmaceutical Council.",
+    "url": "https://doi.org/10.1093/haschl/qxaf152",
+    "is_sample": false
+   },
+   {
+    "title": "Costs Of Extending The Small Molecule Exemption Period In Medicare Drug Price Negotiation",
+    "author": "Cai, C., & Kesselheim, A. S.",
+    "year": 2025,
+    "source_type": "Analysis, Health Affairs Forefront",
+    "key_finding": "Waiting until 13 years after approval would cut the amount of Medicare spending open to negotiation by billions of dollars a year. That is spending open to negotiation, not money saved.",
+    "url": "https://doi.org/10.1377/forefront.20250506.682143",
+    "is_sample": false
+   },
+   {
+    "title": "Revenue Differences Between Top-Selling Small-Molecule Drugs and Biologics in Medicare",
+    "author": "Vogel, M., Feldman, W. B., Cowan, Z., Rome, B. N., Chandra, A., Kesselheim, A. S., & Wouters, O. J.",
+    "year": 2025,
+    "source_type": "Research letter, JAMA Health Forum",
+    "key_finding": "Top-selling biologics earned far more than small-molecule drugs by year 9 (median value $9.0 billion versus $4.1 billion worldwide). Small-molecule drugs earned 27% of their first 13 years of value in years 10 to 13. It uses past sales, so it does not show how companies respond to the law. Funders of some authors include Arnold Ventures and the Commonwealth Fund.",
+    "url": "https://doi.org/10.1001/jamahealthforum.2025.4720",
+    "is_sample": false
+   },
+   {
+    "title": "Differential Legal Protections for Biologics vs Small-Molecule Drugs in the US",
+    "author": "Wouters, O. J., Vogel, M., Feldman, W. B., Beall, R. F., Kesselheim, A. S., & Tu, S. S.",
+    "year": 2024,
+    "source_type": "Journal article, JAMA",
+    "key_finding": "Development took about as long for both types (median 12.6 versus 12.7 years). The authors found little evidence that biologics need longer protection. This supports equal treatment, but not necessarily a longer wait for small-molecule drugs.",
+    "url": "https://doi.org/10.1001/jama.2024.16911",
+    "is_sample": false
+   },
+   {
+    "title": "Small-Molecule Drugs Offer Comparable Health Benefits To Biologics At Lower Costs",
+    "author": "Clifford, K. A., Levine, A. A., Enright, D. E., Neumann, P. J., & Chambers, J. D.",
+    "year": 2024,
+    "source_type": "Journal article, Health Affairs",
+    "key_finding": "For drugs approved from 1999 to 2018, health gains were similar, while small-molecule drugs added less cost ($4,738 versus $16,020). The authors say equal negotiation timing may be appropriate. The study did not test this bill.",
+    "url": "https://doi.org/10.1377/hlthaff.2024.00363",
+    "is_sample": false
+   }
+  ],
+  "similar_slugs": "",
+  "congress_gov_url": "https://www.congress.gov/bill/119th-congress/senate-bill/832",
+  "legiscan_url": "",
+  "last_checked": "2026-12-25",
+  "is_sample": false
+ },
+ {
   "slug": "sample-clinic-price-list",
   "title": "Sample Clinic Price List Act",
   "bill_number": "Sample H.R. 001",

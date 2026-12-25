@@ -65,9 +65,10 @@ const ul=t=>lines(t).length?`<ul class="b">${lines(t).map(x=>`<li>${esc(x)}</li>
 const link=(u,t)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<span class="m">${t}: not yet added</span>`;
 const date=v=>{const d=new Date(v+'T12:00:00');return v&&!isNaN(d)?d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'Not yet checked'};
 const ord=n=>{n=+n;const k=n%100;return n+(k>10&&k<14?'th':['th','st','nd','rd'][n%10]||'th')};
+const dot=x=>{x=String(x??'').trim();return /[.?!]$/.test(x)?x:x+'.'};
 const cite=(b,s)=>{const c=b.congress?ord(b.congress)+' Cong.':'',y=b.introduced_year,u=b.congress_gov_url;
  return [s=='apa'?`${b.title}, ${b.bill_number}${c&&', '+c} (${y}). ${u}`:s=='mla'?`United States, Congress. ${b.title}. ${b.bill_number}, ${c&&c.replace('Cong.','Congress')+', '}${y}. Congress.gov, ${u}.`:`${b.title}, ${b.bill_number}${c&&', '+c} (${y}). ${u}.`,
- ...(b.studies||[]).map(t=>s=='apa'?`${t.author}. (${t.year}). ${t.title}. ${t.source_type}. ${t.url}`:s=='mla'?`${t.author}. "${t.title}." ${t.source_type}, ${t.year}, ${t.url}.`:`${t.author}. "${t.title}." ${t.source_type}, ${t.year}. ${t.url}.`)].join('\n\n')};
+ ...(b.studies||[]).map(t=>s=='apa'?`${dot(t.author)} (${t.year}). ${dot(t.title)} ${t.source_type}. ${t.url}`:s=='mla'?`${dot(t.author)} "${dot(t.title)}" ${t.source_type}, ${t.year}, ${t.url}.`:`${dot(t.author)} "${dot(t.title)}" ${t.source_type}, ${t.year}. ${t.url}.`)].join('\n\n')};
 
 const match=(b,skip)=>{const q=S.q.trim().toLowerCase();return(skip=='topic'||!S.topic||b.topic==S.topic)&&(skip=='stage'||!S.stage||fstage(b)==S.stage)&&(!q||[b.title,b.bill_number,b.one_sentence_summary,b.summary_60s,b.topic].join(' ').toLowerCase().includes(q))};
 const SORT={title:(a,b)=>String(a.title).localeCompare(b.title),number:(a,b)=>String(a.bill_number).localeCompare(b.bill_number,undefined,{numeric:true}),checked:(a,b)=>String(b.last_checked||'').localeCompare(String(a.last_checked||''))};
