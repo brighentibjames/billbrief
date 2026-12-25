@@ -8,7 +8,7 @@ The owner has no coding background. Explain choices in plain words, and say exac
 
 ## Files
 - `index.html`: the whole site (HTML, CSS and plain JavaScript, no build step)
-- `bills.json`: the bills shown to every visitor. All five are fictional samples.
+- `bills.json`: the bills shown to every visitor. Entries with `is_sample: true` are fictional.
 - `status.json`: official facts, written only by the daily program. Never edit it by hand
 - `scripts/update_bills.py`: daily status check from Congress.gov. Needs the `CONGRESS_API_KEY` secret
 - `scripts/check_bills.py`: checks bills and studies before they go live
