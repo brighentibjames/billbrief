@@ -1,0 +1,63 @@
+name: Update and publish
+on:
+  push: {branches: [main]}
+  pull_request:
+  workflow_dispatch:
+  schedule: [{cron: "23 11 * * *"}]   # daily, early morning Eastern
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: python3 -m unittest discover tests
+      - name: Check bills and studies
+        run: python3 scripts/check_bills.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash   # keeps a failure from being hidden by tee
+      - if: github.event_name != 'schedule'
+        run: pip install playwright && playwright install --with-deps chromium && python3 tests/smoke_test.py
+
+  publish:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: {group: publish}
+    permissions: {contents: write, pages: write, id-token: write}
+    environment: {name: github-pages, url: "${{ steps.deploy.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - id: facts
+        name: Get the latest status from Congress.gov
+        continue-on-error: true   # still publish what worked; the last step reports the failure
+        shell: bash
+        env: {CONGRESS_API_KEY: "${{ secrets.CONGRESS_API_KEY }}"}
+        run: python3 scripts/update_bills.py | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save new status
+        run: |
+          git add status.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update bill status from Congress.gov"
+          git pull --rebase origin main
+          git push
+      - run: mkdir _site && cp index.html bills.json status.json _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deploy
+        uses: actions/deploy-pages@v4
+      - if: steps.facts.outcome == 'failure'
+        run: echo "Some bills could not be checked. See the PROBLEM lines above." && exit 1
+
+  links:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: day
+        run: echo "n=$(date +%u)" >> "$GITHUB_OUTPUT"
+      - if: steps.day.outputs.n == '1' || github.event_name == 'workflow_dispatch'
+        run: python3 scripts/check_links.py
