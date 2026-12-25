@@ -2,7 +2,7 @@
 Run from the project folder: python3 scripts/check_bills.py"""
 import json, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
-from update_bills import STATUS, parse_number
+from update_bills import STATUS, get_json, parse_number
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = {"health", "tax", "energy", "tech", "education"}
@@ -19,8 +19,7 @@ def words(text):
 def crossref(doi):
     req = urllib.request.Request("https://api.crossref.org/works/" + urllib.parse.quote(doi, safe=""), headers={"User-Agent": "BillBrief"})
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)["message"]
+        return get_json(req)["message"]
     except urllib.error.HTTPError as e:
         if e.code == 404:
             return None

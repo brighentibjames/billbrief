@@ -69,6 +69,21 @@ def update(bills, old, fetch, today):
     return new, bad
 
 
+def get_json(req):
+    """Reads a web address, trying again if the service is busy or unreachable."""
+    for wait in (5, 20, None):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if wait is None or e.code not in (429, 500, 502, 503, 504):
+                raise
+        except OSError:
+            if wait is None:
+                raise
+        time.sleep(wait)
+
+
 def congress_api(path):
     key = os.environ.get("CONGRESS_API_KEY")
     if not key:
@@ -77,18 +92,7 @@ def congress_api(path):
     while True:
         req = urllib.request.Request(f"https://api.congress.gov/v3/{path}?format=json&limit=250&offset={offset}",
                                      headers={"X-Api-Key": key, "User-Agent": "BillBrief"})
-        for wait in (5, 20, None):
-            try:
-                with urllib.request.urlopen(req, timeout=30) as r:
-                    page = json.load(r)
-                break
-            except urllib.error.HTTPError as e:
-                if wait is None or e.code not in (429, 500, 502, 503, 504):
-                    raise
-            except OSError:
-                if wait is None:
-                    raise
-            time.sleep(wait)
+        page = get_json(req)
         if "actions" not in page:
             return page
         items += page["actions"]
