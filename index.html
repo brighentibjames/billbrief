@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BillBrief</title>
+<meta name="claude:search" content="A bill explainer site for college students. People search and filter U.S. legislation by topic, then read a 60-second summary, arguments for and against, a timeline and related studies, and copy citations in APA, MLA or Chicago. Looks like a legislative reference site: a search strip, side filters and a dense bill table. Also called a legislation tracker or bill summary site. Sample entries are fictional.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1b2430;--mut:#55616f;--link:#0f55a5;--bar:#1259ad;--strip:#e4effb;--soft:#f3f8fd;--line:#c3d2e2;--sam:#fff;--sline:#7f9dbd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",Arial,sans-serif;overflow-x:clip;overflow-wrap:break-word}
+h1,h2,h3{line-height:1.25;margin:0;font-weight:700}h1{font-size:28px}h2{font-size:21px}h3{font-size:17px}p{margin:0}
+a{color:var(--link);text-underline-offset:2px}a:hover{text-decoration-thickness:2px}
+.w{max-width:1180px;margin:auto;padding-inline:16px}.m{color:var(--mut)}.s{font-size:14px}
+button,input,select,textarea{font:16px/1.4 "Source Sans 3",Arial,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--ink)}
+button{padding:8px 16px;font-weight:600;cursor:pointer}button.p{background:var(--bar);border-color:var(--bar);color:#fff}button:disabled{opacity:.6}
+input,select,textarea{width:100%;padding:8px 10px}input[type=checkbox]{width:20px;min-height:20px}
+:focus-visible{outline:3px solid #d08a1c;outline-offset:1px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+header{background:var(--bg)}header .w{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-block:10px}
+.logo{font-size:27px;font-weight:700;color:var(--link);text-decoration:none;letter-spacing:-.01em}header nav{display:flex;flex-wrap:wrap;gap:0 22px}header nav a{color:var(--link);font-weight:600;text-decoration:none;padding-block:10px}header nav a:hover{text-decoration:underline}
+#sf{background:var(--bar)}#sf button{background:var(--bg);color:var(--link);border:0;border-left:1px solid var(--line)}#sf .w{display:grid;grid-template-columns:190px minmax(0,1fr) auto;padding-block:14px}#sf input{border-inline:0}
+main{padding-block:24px 56px}
+.cols{display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px;align-items:start}
+.side h2{font-size:15px;padding-bottom:5px;border-bottom:1px solid var(--line);margin-bottom:4px}.side ul{list-style:none;margin:0 0 22px;padding:0}
+.side button{display:flex;justify-content:space-between;width:100%;border:0;background:none;padding:6px 8px;min-height:36px;font-weight:400;font-size:15px;text-align:left;color:var(--link)}.side button:hover{text-decoration:underline}.side [aria-pressed=true]{background:var(--soft);font-weight:700;color:var(--ink)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin:18px 0 10px}.head select{width:auto}
+table{width:100%;border-collapse:collapse}th{background:var(--soft);text-align:left;font-size:14px;border-block:1px solid var(--line);padding:8px 10px}td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
+td .t{font-weight:600;font-size:17px}.num{white-space:nowrap}
+.tag{border:1px solid var(--sline);background:var(--sam);font-size:13px;padding:0 6px;white-space:nowrap}
+.note{border:1px solid var(--sline);background:var(--soft);padding:10px 14px;font-size:15px;margin-block:14px}
+.facts th{width:150px;background:none;border-top:0;font-size:15px;vertical-align:top}.facts{border-top:1px solid var(--line);margin-top:16px}.facts td,.facts th{padding:7px 10px 7px 0;border-bottom:1px solid var(--line)}
+.track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));list-style:none;margin:20px 0 0;padding:0;border:1px solid var(--line)}.track li{padding:9px 10px;font-size:14px;color:var(--mut);border-right:1px solid var(--line)}.track li:last-child{border:0}.track .done{background:var(--strip);color:var(--ink)}.track .now{background:var(--bar);color:#fff;font-weight:700}
+.sec{margin-top:34px;scroll-margin-top:12px}.sec h2{border-bottom:2px solid var(--bar);padding-bottom:5px;margin-bottom:12px}.sec p{max-width:44em}.sec ul{margin:0;padding-left:20px}.sec li{margin-bottom:5px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}.two h3{margin-bottom:8px}
+[aria-pressed=true].st{background:var(--bar);color:#fff}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 "Source Sans 3",Arial,sans-serif;background:var(--soft);border:1px solid var(--line);padding:14px;margin:12px 0}
+form.f{display:grid;gap:16px;max-width:720px}.chk{display:flex;gap:10px;align-items:center;margin:0}.box{border:1px solid var(--line);padding:16px;display:grid;gap:14px}
+footer{background:var(--soft);border-top:1px solid var(--line);padding-block:22px;font-size:15px}footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;max-width:calc(100% - 32px)}#toast:empty{display:none}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:18px}.side.nav{display:none}.tp{display:none}.side ul{display:flex;overflow-x:auto;gap:4px;margin-bottom:0;padding-block:6px}.side li{flex:none}.side button{border:1px solid var(--line);gap:8px;min-height:44px;align-items:center}#sf .w{grid-template-columns:minmax(0,1fr) auto}#sf select{grid-column:1/-1;margin-bottom:8px}#sf input{border-left:1px solid var(--line)}
+.list thead{display:none}.list tr{display:block;border-bottom:1px solid var(--line);padding-block:12px}.list td{display:block;border:0;padding:2px 0}.list td[data-l]::before{content:attr(data-l) ": ";color:var(--mut)}.track{grid-template-columns:minmax(0,1fr)}.track li{border-right:0;border-bottom:1px solid var(--line)}.facts th{width:112px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><div class="w"><a class="logo" href="#home">BillBrief</a><nav><a href="#home">Bills</a><a href="#about">How it works</a><a href="#report">Report an error</a></nav></div></header>
+<form id="sf" role="search"><div class="w"><select id="topicsel" aria-label="Topic"><option value="">All topics</option><option value="health">Health</option><option value="tax">Tax</option><option value="energy">Energy</option><option value="tech">Tech</option><option value="education">Education</option></select><input id="q" type="search" aria-label="Search bills" placeholder="Bill number, title or keyword"><button class="p">Search</button></div></form>
+<main class="w" id="main"><p class="m">Loading bills…</p></main>
+<footer><div class="w"><p>BillBrief is independent and nonpartisan. It is not a government website.<br><span class="m">Always check the official text before citing a bill.</span></p><p class="r" style="gap:20px"><a href="https://www.congress.gov/" target="_blank" rel="noopener">Congress.gov</a><a href="https://legiscan.com/" target="_blank" rel="noopener">LegiScan</a><a href="#editor">Editor</a></p></div></footer>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s),M=$('#main'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const TOPICS=['health','tax','energy','tech','education'],cap=t=>{t=String(t||'');return t[0]?.toUpperCase()+t.slice(1)};
+const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),safe=u=>/^https:\/\//.test(u||'')?u:'';
+let base=[],saved={},db=null,loaded=false,failed=false,S={q:'',topic:'',stage:'',sort:'title',style:'apa',draft:null,rep:'',about:''},tt;
+const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',4500)};
+const all=()=>{const m={};base.forEach(b=>m[b.slug]=b);Object.assign(m,saved);return Object.values(m).filter(b=>!b.deleted&&b.title).sort((a,b)=>String(a.title).localeCompare(String(b.title)))};
+const tag=x=>x.is_sample?'<span class="tag">Sample</span>':'';
+const STG=[['introduced','Introduced'],['committee','In committee'],['passed-one','Passed one chamber'],['passed-both','Passed both chambers'],['law','Became law']];
+const stage=b=>b.stage||(s=>/law|enacted|signed/.test(s)?'law':/both/.test(s)?'passed-both':/passed/.test(s)?'passed-one':/committee/.test(s)?'committee':'introduced')(String(b.status||'').toLowerCase()),sname=b=>STG.find(x=>x[0]==stage(b))?.[1]||'';
+const last=b=>{const l=lines(b.timeline).pop()||'';return l.slice(l.indexOf('|')+1).trim()};
+const table=L=>`<table class="list"><thead><tr><th>Bill</th><th>Title and summary</th><th>Topic</th><th>Status</th></tr></thead><tbody>${L.map(b=>`<tr><td class="num"><a href="#bill-${esc(b.slug)}">${esc(b.bill_number)}</a></td><td><a class="t" href="#bill-${esc(b.slug)}">${esc(b.title)}</a> ${tag(b)}<p>${esc(b.one_sentence_summary)}</p></td><td data-l="Topic">${esc(cap(b.topic))}</td><td data-l="Status">${esc(sname(b))}</td></tr>`).join('')}</tbody></table>`;
+const ul=t=>lines(t).length?`<ul class="b">${lines(t).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="m">Not yet added.</p>';
+const link=(u,t)=>safe(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`:`<span class="m">${t}: not yet added</span>`;
+const date=v=>{const d=new Date(v+'T12:00:00');return v&&!isNaN(d)?d.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}):'Not yet checked'};
+const ord=n=>{n=+n;const k=n%100;return n+(k>10&&k<14?'th':['th','st','nd','rd'][n%10]||'th')};
+const cite=(b,s)=>{const c=b.congress?ord(b.congress)+' Cong.':'',y=b.introduced_year,u=b.congress_gov_url;
+ return [s=='apa'?`${b.title}, ${b.bill_number}${c&&', '+c} (${y}). ${u}`:s=='mla'?`United States, Congress. ${b.title}. ${b.bill_number}, ${c&&c.replace('Cong.','Congress')+', '}${y}. Congress.gov, ${u}.`:`${b.title}, ${b.bill_number}${c&&', '+c} (${y}). ${u}.`,
+ ...(b.studies||[]).map(t=>s=='apa'?`${t.author}. (${t.year}). ${t.title}. ${t.source_type}. ${t.url}`:s=='mla'?`${t.author}. "${t.title}." ${t.source_type}, ${t.year}, ${t.url}.`:`${t.author}. "${t.title}." ${t.source_type}, ${t.year}. ${t.url}.`)].join('\n\n')};
+
+const match=(b,skip)=>{const q=S.q.trim().toLowerCase();return(skip=='topic'||!S.topic||b.topic==S.topic)&&(skip=='stage'||!S.stage||stage(b)==S.stage)&&(!q||[b.title,b.bill_number,b.one_sentence_summary,b.summary_60s,b.topic].join(' ').toLowerCase().includes(q))};
+const SORT={title:(a,b)=>String(a.title).localeCompare(b.title),number:(a,b)=>String(a.bill_number).localeCompare(b.bill_number,undefined,{numeric:true}),checked:(a,b)=>String(b.last_checked||'').localeCompare(String(a.last_checked||''))};
+function results(){if(!$('#res'))return;const A=all(),L=A.filter(b=>match(b)).sort(SORT[S.sort]);
+ const opt=(k,v,l,n)=>`<li><button data-f="${k}" data-v="${v}" aria-pressed="${S[k]==v}"><span>${l}</span><span class="m">${n}</span></button></li>`,cnt=(k,f)=>A.filter(b=>match(b,k)&&f(b)).length;
+ $('#filters').innerHTML=`<div class="tp"><h2>Topic</h2><ul>${opt('topic','','All topics',cnt('topic',()=>1))}${TOPICS.map(t=>opt('topic',t,cap(t),cnt('topic',b=>b.topic==t))).join('')}</ul></div><h2>Status</h2><ul>${opt('stage','','Any status',cnt('stage',()=>1))}${STG.map(([v,l])=>opt('stage',v,l,cnt('stage',b=>stage(b)==v))).join('')}</ul>`;
+ $('#count').textContent=loaded?`${L.length} bill${L.length==1?'':'s'}`:'';
+ $('#res').innerHTML=!loaded?'<p class="m">Loading bills…</p>':failed&&!L.length?'<p>Bills could not be loaded. Please refresh the page.</p>':L.length?table(L):'<p style="padding-block:20px"><b>No bills match.</b> Try another keyword, or <button id="clear">clear all filters</button></p>'}
+function home(){M.innerHTML=`<h1>Bills in Congress, explained</h1><p style="max-width:46em;margin-top:6px">Short briefs on U.S. bills, with the arguments on each side and the research behind them.</p><div class="cols" style="margin-top:22px"><aside class="side" id="filters"></aside><div><div class="head" style="margin-top:0"><b id="count" aria-live="polite"></b><div class="r"><label for="sort" style="margin:0">Sort by</label><select id="sort"><option value="title">Title</option><option value="number">Bill number</option><option value="checked">Recently checked</option></select></div></div><div id="res"></div></div></div>`;$('#sort').value=S.sort;results()}
+function bill(slug){const b=all().find(x=>x.slug==slug);
+ if(!b){M.innerHTML=loaded?'<h1>Bill not found</h1><p><a href="#home">Back to all bills</a></p>':'<p class="m">Loading…</p>';return}
+ const sim=lines(b.similar_slugs).map(s=>all().find(x=>x.slug==s)).filter(Boolean),st=b.studies||[],now=STG.findIndex(x=>x[0]==stage(b));
+ const secs=[['Summary',`<p style="font-size:18px">${esc(b.summary_60s||b.one_sentence_summary)}</p>`],['What it changes',ul(b.what_it_changes)],['Who it affects',ul(b.who_it_affects)],
+ ['Arguments',`<div class="two"><div><h3>For</h3>${ul(b.arguments_for)}</div><div><h3>Against</h3>${ul(b.arguments_against)}</div></div>`],
+ ['Related studies',st.length?`<table class="list"><thead><tr><th>Study</th><th>Key finding</th><th>Source</th></tr></thead><tbody>${st.map(t=>`<tr><td>${safe(t.url)?`<a class="t" href="${esc(t.url)}" target="_blank" rel="noopener">${esc(t.title)}</a>`:`<b>${esc(t.title)}</b>`} ${tag(t)}<p class="m s">${esc(t.author)}</p></td><td>${esc(t.key_finding)}</td><td class="s">${esc(t.source_type)}, ${esc(t.year)}</td></tr>`).join('')}</tbody></table>`:'<p class="m">No studies have been added yet.</p>'],
+ ['Actions',lines(b.timeline).length?`<table><thead><tr><th style="width:150px">Date</th><th>Action</th></tr></thead><tbody>${lines(b.timeline).reverse().map(l=>{const i=l.indexOf('|');return `<tr><td>${i<0?'':esc(l.slice(0,i))}</td><td>${esc(l.slice(i+1))}</td></tr>`}).join('')}</tbody></table>`:'<p class="m">Not yet added.</p>'],
+ ['Cite',`<div class="r">${[['apa','APA'],['mla','MLA'],['chicago','Chicago']].map(([v,l])=>`<button class="st" data-style="${v}" aria-pressed="${S.style==v}">${l}</button>`).join('')}</div><pre id="cites">${esc(cite(b,S.style))}</pre><div class="r"><button class="p" id="copy">Copy citations</button><span class="m s">Check against your style guide before submitting.</span></div>`]];
+ if(sim.length)secs.push(['Similar bills',table(sim)]);
+ M.innerHTML=`<p class="s"><a href="#home">Bills</a> <span class="m">/ ${esc(cap(b.topic))} / ${esc(b.bill_number)}</span></p><h1 style="margin-top:8px">${esc(b.bill_number)}: ${esc(b.title)}</h1>${b.is_sample?'<p class="note"><b>Fictional sample.</b> This bill, its studies, authors and links are placeholders. Do not cite them.</p>':''}
+ <ol class="track" aria-label="Progress">${STG.map(([,l],i)=>`<li class="${i<now?'done':i==now?'now':''}"${i==now?' aria-current="step"':''}>${l}</li>`).join('')}</ol>
+ <div class="cols" style="margin-top:24px"><aside class="side nav"><h2>On this page</h2><ul>${secs.map(([t],i)=>`<li><button data-go="${i}">${t}</button></li>`).join('')}</ul></aside><div><table class="facts" style="margin-top:0"><tbody>${[['Congress',b.congress?esc(ord(b.congress)):''],['Introduced',esc(b.introduced_year)],['Status',esc(b.status)],['Latest action',esc(last(b))],['Official text',[link(b.congress_gov_url,'Congress.gov'),link(b.legiscan_url,'LegiScan')].join(' &nbsp; ')],['Last checked',esc(date(b.last_checked))]].filter(x=>x[1]).map(([k,v])=>`<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>
+ ${secs.map(([t,c],i)=>`<section class="sec" id="sec${i}"><h2>${t}</h2>${c}</section>`).join('')}<p class="s" style="margin-top:32px">See a mistake? <a href="#report" data-about="${esc(b.title)}">Report an error</a></p></div></div>`}
+function about(){M.innerHTML=`<h1>How it works</h1><div style="max-width:46em"><section class="sec" style="margin-top:20px"><h2>What each brief includes</h2><ul><li>A summary you can read in about a minute</li><li>What the bill would change, and for whom</li><li>The strongest arguments for and against</li><li>Related studies, each linked to its source</li><li>Links to the official text, and citations to copy</li></ul></section><section class="sec"><h2>Standards</h2><ul><li>Every real entry links to an official source and shows when it was last checked.</li><li>Studies are listed whether they help or hurt the case for a bill.</li><li>Fictional placeholder entries are always marked “Sample”.</li></ul></section><section class="sec"><h2>What it is not</h2><p>BillBrief is not a government website, legal advice or a replacement for the bill itself. It covers a selected set of bills, not everything in Congress.</p></section></div>`}
+function report(){M.innerHTML=`<div><h1>Report an error</h1><p style="max-width:44em">Found a mistake, a broken link or an old status? Write it here, then copy it and send it to the person who shared BillBrief with you. This page does not send it.</p><form class="f" id="rf" style="margin-top:24px">${S.about?`<p>About: <b>${esc(S.about)}</b></p>`:''}<div><label for="rep">What is wrong?</label><textarea id="rep" rows="6" required></textarea></div><div><button class="p">Copy report</button></div></form></div>`;$('#rep').value=S.rep}
+
+const F=[['title','Title'],['bill_number','Bill number (for example, H.R. 123)'],['congress','Congress number (for example, 119)','number'],['introduced_year','Year introduced','number'],['topic','Topic','topic'],['stage','Progress','stage'],['status','Status in words'],['one_sentence_summary','One-sentence summary','long'],['summary_60s','60-second summary','long'],['what_it_changes','What it changes (one per line)','long'],['who_it_affects','Who it affects (one per line)','long'],['timeline','Timeline (one per line: date | what happened)','long'],['arguments_for','Arguments for (one per line)','long'],['arguments_against','Arguments against (one per line)','long'],['congress_gov_url','Congress.gov link','url'],['legiscan_url','LegiScan link','url'],['similar_slugs','Similar bills (page names, one per line)','long'],['last_checked','Last checked','date']];
+const SF=[['title','Study title'],['author','Author'],['year','Year','number'],['source_type','Source type'],['key_finding','Key finding','long'],['url','Link','url']];
+const REQ=['title','bill_number','one_sentence_summary','congress_gov_url','author','year','key_finding','url','introduced_year'];
+const fld=(o,p,[k,l,t])=>{const id=p+k,r=REQ.includes(k)?' required':'';return `<div><label for="${id}">${l}</label>${t=='long'?`<textarea id="${id}" rows="3"${r}>${esc(o[k])}</textarea>`:t=='topic'||t=='stage'?`<select id="${id}">${(t=='topic'?TOPICS.map(x=>[x,cap(x)]):STG).map(([x,y])=>`<option value="${x}"${o[k]==x?' selected':''}>${y}</option>`).join('')}</select>`:`<input id="${id}" type="${t||'text'}" value="${esc(o[k])}"${r}${t=='url'?' pattern="https://.*" title="Start with https://"':''}>`}</div>`};
+const chk=(id,on)=>`<label class="chk"><input id="${id}" type="checkbox"${on?' checked':''}>Label as a fictional sample</label>`;
+function editor(){const d=S.draft;
+ M.innerHTML=`<div><h1>Bill editor</h1>${!d?`<p class="m">${db?'Add or change bills. Only the site’s owner and editors can save.':'Sign in to Claude and open this page there to save changes.'}</p><div style="margin-block:20px"><button class="p" id="new">Add a bill</button></div><table class="list"><tbody>${all().map(b=>`<tr><td><b>${esc(b.title)}</b> ${tag(b)}<p class="s m">${esc(b.slug)}</p></td><td style="text-align:right"><button data-edit="${esc(b.slug)}">Edit</button></td></tr>`).join('')}</tbody></table>`:
+ `<form class="f" id="ef" style="margin-top:20px">${F.map(f=>fld(d,'f-',f)).join('')}${chk('f-is_sample',d.is_sample)}<h2>Related studies</h2>${d.studies.map((s,i)=>`<div class="box">${SF.map(f=>fld(s,`s${i}-`,f)).join('')}${chk(`s${i}-is_sample`,s.is_sample)}<div><button type="button" data-rm="${i}">Remove study</button></div></div>`).join('')}<div><button type="button" id="adds">Add a study</button></div><div class="r"><button class="p" id="save">Save bill</button><button type="button" id="cancel">Cancel</button>${d.slug?'<button type="button" id="del">Delete bill</button>':''}</div></form>`}</div>`}
+const strip=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined));
+async function store(slug,o){if(!db){toast('Not saved. Open this page while signed in to Claude.');return false}try{await db.doc('bills/'+slug).set(strip(o));saved[slug]=o;return true}catch(e){toast('Not saved. Only the site’s owner and editors can save.');return false}}
+
+function route(top){const h=location.hash.slice(1);if(h.startsWith('bill-'))bill(h.slice(5));else if(h=='report')report();else if(h=='editor')editor();else if(h=='about')about();else home();if(top)scrollTo(0,0)}
+const refresh=()=>{const h=location.hash.slice(1);if(h.startsWith('bill-'))bill(h.slice(5));else if(h=='editor'){if(!S.draft)editor()}else if(h!='report'&&h!='about')results()};
+addEventListener('hashchange',()=>route(true));
+document.addEventListener('input',e=>{const i=e.target.id,v=e.target.type=='checkbox'?e.target.checked:e.target.value;let m;if(i=='q'){S.q=v;results()}else if(i=='sort'){S.sort=v;results()}else if(i=='topicsel'){S.topic=v;results()}else if(i=='rep')S.rep=v;else if(S.draft&&i.startsWith('f-'))S.draft[i.slice(2)]=v;else if(S.draft&&(m=i.match(/^s(\d+)-(.+)/)))S.draft.studies[m[1]][m[2]]=v});
+const goHome=()=>{if($('#res'))results();else location.hash='home'};
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id=='sf')goHome();
+ if(e.target.id=='rf'){try{await navigator.clipboard.writeText(`BillBrief error report${S.about?' about '+S.about:''}:\n${S.rep}`);toast('Report copied. Now paste it into a message.')}catch{toast('Copying is not available. Select the text and copy it.')}}
+ if(e.target.id=='ef'){const d=S.draft;let slug=d.slug;if(!slug){const r=(d.title.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'bill').slice(0,60);slug=r;for(let n=2;saved[slug]||base.some(b=>b.slug==slug);n++)slug=r+'-'+n}
+  $('#save').disabled=true;const ok=await store(slug,{...d,slug});if(ok){S.draft=null;toast('Bill saved');location.hash='bill-'+slug}else if($('#save'))$('#save').disabled=false}});
+document.addEventListener('click',async e=>{const t=e.target.closest('button,a');if(!t)return;const D=t.dataset;
+ if(D.f){S[D.f]=D.v;$('#topicsel').value=S.topic;results();$(`[data-f="${D.f}"][data-v="${D.v}"]`)?.focus()}
+ if(t.id=='clear'){S.q=S.topic=S.stage='';$('#q').value='';$('#topicsel').value='';results()}
+ if(D.go)$('#sec'+D.go).scrollIntoView();
+ if(D.style){S.style=D.style;document.querySelectorAll('[data-style]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.style==S.style));$('#cites').textContent=cite(all().find(b=>'bill-'+b.slug==location.hash.slice(1)),S.style)}
+ if(t.id=='copy'){try{await navigator.clipboard.writeText($('#cites').textContent);toast('Citations copied')}catch{toast('Copying is not available. Select the text and copy it.')}}
+ if(t.getAttribute('href')=='#report')S.about=D.about||'';
+ if(t.id=='new'){S.draft={topic:'health',stage:'introduced',studies:[],is_sample:false};editor();scrollTo(0,0)}
+ if(D.edit){S.draft=structuredClone(all().find(b=>b.slug==D.edit));S.draft.studies||=[];S.draft.stage||=stage(S.draft);editor();scrollTo(0,0)}
+ if(t.id=='adds'){S.draft.studies.push({});editor();$(`#s${S.draft.studies.length-1}-title`).focus()}
+ if(D.rm){S.draft.studies.splice(+D.rm,1);editor()}
+ if(t.id=='cancel'){S.draft=null;editor()}
+ if(t.id=='del'){if(!D.sure){D.sure=1;t.textContent='Press again to delete'}else if(await store(S.draft.slug,{slug:S.draft.slug,deleted:true})){S.draft=null;toast('Bill deleted');editor()}}});
+const start=d=>{if(d&&d.S)Object.assign(S,d.S);$('#q').value=S.q;$('#topicsel').value=S.topic;route();
+ fetch('bills.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>base=j).catch(()=>failed=true).finally(()=>{loaded=true;refresh()});
+ window.claude?.use?.('db').then(x=>{if(!x)return;db=x;refresh();db.collection('bills').onSnapshot(s=>{const n={};s.docs.forEach(k=>{const v=k.data();if(v?.slug)n[v.slug]=v});saved=n;refresh()},()=>{})}).catch(()=>{})};
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script></body></html>
