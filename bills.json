@@ -1,0 +1,176 @@
+[
+ {
+  "slug": "sample-clinic-price-list",
+  "title": "Sample Clinic Price List Act",
+  "bill_number": "Sample H.R. 001",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "health",
+  "status": "In committee (sample)",
+  "one_sentence_summary": "Would require outpatient clinics to post prices for common services online.",
+  "summary_60s": "This fictional bill would have clinics publish one price list covering their 50 most common services. Patients could compare costs before booking. Clinics would update the list twice a year and could be fined for leaving it out of date.",
+  "what_it_changes": "Clinics post prices for 50 common services\nLists are updated every six months\nA federal agency can fine clinics that do not comply",
+  "who_it_affects": "Patients comparing the cost of care\nOutpatient clinics and their billing staff\nInsurers that negotiate prices with clinics",
+  "timeline": "Step 1 | Introduced\nStep 2 | Referred to committee",
+  "arguments_for": "Patients can compare prices before choosing care\nPublic prices may push high-cost clinics to compete",
+  "arguments_against": "Posted prices may differ from what insured patients pay\nSmall clinics would take on new paperwork",
+  "studies": [
+   {
+    "title": "Sample study: do posted prices change patient choices?",
+    "author": "Sample Author A",
+    "year": 2024,
+    "source_type": "Sample journal article",
+    "key_finding": "Placeholder finding. A real entry would state one result and its limits.",
+    "url": "https://example.com/",
+    "is_sample": true
+   },
+   {
+    "title": "Sample study: compliance costs for small clinics",
+    "author": "Sample Author B",
+    "year": 2023,
+    "source_type": "Sample government report",
+    "key_finding": "Placeholder finding from a second viewpoint.",
+    "url": "https://example.com/",
+    "is_sample": true
+   }
+  ],
+  "similar_slugs": "sample-small-shop-filing",
+  "congress_gov_url": "https://www.congress.gov/",
+  "legiscan_url": "https://legiscan.com/",
+  "last_checked": "2026-12-25",
+  "is_sample": true,
+  "stage": "committee"
+ },
+ {
+  "slug": "sample-small-shop-filing",
+  "title": "Sample Small Shop Filing Act",
+  "bill_number": "Sample S. 002",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "tax",
+  "status": "Passed one chamber (sample)",
+  "one_sentence_summary": "Would let very small businesses file a one-page federal tax return.",
+  "summary_60s": "This fictional bill would create a one-page return for businesses under a set revenue limit. Owners who use it would give up some itemized deductions in exchange for less paperwork.",
+  "what_it_changes": "Creates a one-page return for the smallest businesses\nReplaces some itemized deductions with a flat one",
+  "who_it_affects": "Sole owners and very small shops\nTax preparers\nThe IRS, which would run the new form",
+  "timeline": "Step 1 | Introduced\nStep 2 | Reported by committee\nStep 3 | Passed one chamber",
+  "arguments_for": "Owners would spend less time and money on filing\nSimpler forms may reduce mistakes",
+  "arguments_against": "Some owners could pay more by giving up deductions\nA second system adds work for the IRS",
+  "studies": [
+   {
+    "title": "Sample study: time spent on small business returns",
+    "author": "Sample Author C",
+    "year": 2024,
+    "source_type": "Sample working paper",
+    "key_finding": "Placeholder finding about filing time.",
+    "url": "https://example.com/",
+    "is_sample": true
+   }
+  ],
+  "similar_slugs": "sample-clinic-price-list",
+  "congress_gov_url": "https://www.congress.gov/",
+  "legiscan_url": "https://legiscan.com/",
+  "last_checked": "2026-12-25",
+  "is_sample": true,
+  "stage": "passed-one"
+ },
+ {
+  "slug": "sample-grid-queue",
+  "title": "Sample Grid Queue Act",
+  "bill_number": "Sample H.R. 003",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "energy",
+  "status": "Introduced (sample)",
+  "one_sentence_summary": "Would set deadlines for connecting new power plants to the grid.",
+  "summary_60s": "This fictional bill would give grid operators a fixed period to review each request to connect a new power plant. Missed deadlines would have to be explained in public.",
+  "what_it_changes": "Sets a review deadline for connection requests\nRequires public reports on missed deadlines",
+  "who_it_affects": "Power plant developers\nGrid operators\nElectricity customers",
+  "timeline": "Step 1 | Introduced",
+  "arguments_for": "New supply could reach customers sooner\nPublic reporting makes delays visible",
+  "arguments_against": "Rushed reviews could miss safety problems\nOperators may need more staff to comply",
+  "studies": [
+   {
+    "title": "Sample study: how long grid connections take",
+    "author": "Sample Author D",
+    "year": 2023,
+    "source_type": "Sample think tank report",
+    "key_finding": "Placeholder finding about wait times.",
+    "url": "https://example.com/",
+    "is_sample": true
+   }
+  ],
+  "similar_slugs": "sample-app-data-label",
+  "congress_gov_url": "https://www.congress.gov/",
+  "legiscan_url": "https://legiscan.com/",
+  "last_checked": "2026-12-25",
+  "is_sample": true,
+  "stage": "introduced"
+ },
+ {
+  "slug": "sample-app-data-label",
+  "title": "Sample App Data Label Act",
+  "bill_number": "Sample S. 004",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "tech",
+  "status": "In committee (sample)",
+  "one_sentence_summary": "Would require apps to show a short, standard label of the data they collect.",
+  "summary_60s": "This fictional bill would require a plain label, similar to a nutrition label, on every app download page. It would list what is collected, why, and who receives it.",
+  "what_it_changes": "Requires a standard data label before download\nLets regulators act against misleading labels",
+  "who_it_affects": "Anyone who downloads apps\nApp developers\nApp stores that display the label",
+  "timeline": "Step 1 | Introduced\nStep 2 | Referred to committee",
+  "arguments_for": "People could compare apps before sharing data\nOne national format is easier than many state ones",
+  "arguments_against": "Users may ignore labels\nA single format may not fit every kind of app",
+  "studies": [
+   {
+    "title": "Sample study: do people read privacy labels?",
+    "author": "Sample Author E",
+    "year": 2024,
+    "source_type": "Sample journal article",
+    "key_finding": "Placeholder finding about attention to labels.",
+    "url": "https://example.com/",
+    "is_sample": true
+   }
+  ],
+  "similar_slugs": "sample-grid-queue\nsample-credit-transfer",
+  "congress_gov_url": "https://www.congress.gov/",
+  "legiscan_url": "https://legiscan.com/",
+  "last_checked": "2026-12-25",
+  "is_sample": true,
+  "stage": "committee"
+ },
+ {
+  "slug": "sample-credit-transfer",
+  "title": "Sample Credit Transfer Act",
+  "bill_number": "Sample H.R. 005",
+  "congress": 119,
+  "introduced_year": 2025,
+  "topic": "education",
+  "status": "Introduced (sample)",
+  "one_sentence_summary": "Would require public colleges to publish which transfer credits they accept.",
+  "summary_60s": "This fictional bill would have public colleges keep a searchable list of the outside courses they accept for credit, so students can check before they transfer.",
+  "what_it_changes": "Colleges publish a searchable transfer-credit list\nRejected credits must come with a written reason",
+  "who_it_affects": "Transfer and community college students\nPublic colleges and registrars",
+  "timeline": "Step 1 | Introduced",
+  "arguments_for": "Students could avoid repeating courses\nClear rules make planning easier",
+  "arguments_against": "Colleges may see it as pressure on academic standards\nKeeping lists current takes staff time",
+  "studies": [
+   {
+    "title": "Sample study: credits lost in transfer",
+    "author": "Sample Author F",
+    "year": 2022,
+    "source_type": "Sample government report",
+    "key_finding": "Placeholder finding about lost credits.",
+    "url": "https://example.com/",
+    "is_sample": true
+   }
+  ],
+  "similar_slugs": "sample-app-data-label",
+  "congress_gov_url": "https://www.congress.gov/",
+  "legiscan_url": "https://legiscan.com/",
+  "last_checked": "2026-12-25",
+  "is_sample": true,
+  "stage": "introduced"
+ }
+]
