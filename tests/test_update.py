@@ -93,6 +93,13 @@ class Check(unittest.TestCase):
                   self.bill(studies=[{**s, "title": "Another paper entirely"}])]:
             self.assertEqual(len(check_bills.check([b], self.look)), 1)
         self.assertTrue(check_bills.check([self.bill(), self.bill()], self.look))
+    def test_many_lookups_share_requests(self):
+        asked, real = [], check_bills.get_json
+        check_bills.get_json = lambda req: asked.append(req.full_url) or {"message": {"items": [{"DOI": "10.1/A1"}]}}
+        try: found = check_bills.crossref_many([f"10.1/a{i}" for i in range(45)])
+        finally: check_bills.get_json = real
+        self.assertEqual((len(asked), list(found)), (2, ["10.1/a1"]))
+    def test_special_hyphens_match(self): self.assertEqual(check_bills.words("Fentanyl\u2010related"), "fentanyl related")
     def test_unknown_doi(self):
         self.assertEqual(len(check_bills.check([self.bill()], lambda d: None)), 1)
 
