@@ -41,14 +41,14 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding-block:22p
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <header><div class="w"><a class="logo" href="#home">BillBrief</a><nav><a href="#home">Bills</a><a href="#about">How it works</a><a href="#report">Report an error</a></nav></div></header>
-<form id="sf" role="search"><div class="w"><select id="topicsel" aria-label="Topic"><option value="">All topics</option><option value="health">Health</option><option value="tax">Tax</option><option value="energy">Energy</option><option value="tech">Tech</option><option value="education">Education</option></select><input id="q" type="search" aria-label="Search bills" placeholder="Bill number, title or keyword"><button class="p">Search</button></div></form>
+<form id="sf" role="search"><div class="w"><select id="topicsel" aria-label="Topic"><option value="">All topics</option></select><input id="q" type="search" aria-label="Search bills" placeholder="Bill number, title or keyword"><button class="p">Search</button></div></form>
 <main class="w" id="main"><p class="m">Loading bills…</p></main>
 <footer><div class="w"><p>BillBrief is independent and nonpartisan. It is not a government website.<br><span class="m">Always check the official text before citing a bill.</span></p><p class="r" style="gap:20px"><a href="https://www.congress.gov/" target="_blank" rel="noopener">Congress.gov</a><a href="https://legiscan.com/" target="_blank" rel="noopener">LegiScan</a><a href="#editor" id="edlink" hidden>Editor</a></p></div></footer>
 <div id="toast" role="status"></div>
 <script>
 {
 const $=s=>document.querySelector(s),M=$('#main'),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const TOPICS=['health','tax','energy','tech','education'],cap=t=>{t=String(t||'');return t[0]?.toUpperCase()+t.slice(1)};
+const TOPICS=['health','tax','economy','energy','tech','education','immigration','elections'],cap=t=>{t=String(t||'');return t[0]?.toUpperCase()+t.slice(1)};
 const lines=t=>String(t||'').split('\n').map(x=>x.trim()).filter(Boolean),safe=u=>/^https:\/\//.test(u||'')?u:'';
 let base=[],facts={},saved={},db=null,loaded=false,failed=false,S={q:'',topic:'',stage:'',sort:'title',style:'apa',draft:null,rep:'',about:''},tt;
 const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',4500)};
@@ -127,7 +127,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button,a')
  if(D.rm){S.draft.studies.splice(+D.rm,1);editor()}
  if(t.id=='cancel'){S.draft=null;editor()}
  if(t.id=='del'){if(!D.sure){D.sure=1;t.textContent='Press again to delete'}else if(await store(S.draft.slug,{slug:S.draft.slug,deleted:true})){S.draft=null;toast('Bill deleted');editor()}}});
-const start=d=>{$('#edlink').hidden=!window.claude?.use;if(d&&d.S)Object.assign(S,d.S);$('#q').value=S.q;$('#topicsel').value=S.topic;route();
+const start=d=>{if($('#topicsel').length<2)$('#topicsel').insertAdjacentHTML('beforeend',TOPICS.map(t=>`<option value="${t}">${cap(t)}</option>`).join(''));$('#edlink').hidden=!window.claude?.use;if(d&&d.S)Object.assign(S,d.S);$('#q').value=S.q;$('#topicsel').value=S.topic;route();
  const get=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});
  Promise.all([get('bills.json'),get('status.json').catch(()=>({}))]).then(([j,k])=>{base=j;facts=k}).catch(()=>failed=true).finally(()=>{loaded=true;refresh()});
  window.claude?.use?.('db').then(x=>{if(!x)return;db=x;refresh();db.collection('bills').onSnapshot(s=>{const n={};s.docs.forEach(k=>{const v=k.data();if(v?.slug)n[v.slug]=v});saved=n;refresh()},()=>{})}).catch(()=>{})};

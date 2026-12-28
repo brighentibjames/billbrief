@@ -71,7 +71,7 @@ def update(bills, old, fetch, today):
 
 def get_json(req):
     """Reads a web address, trying again if the service is busy or unreachable."""
-    for wait in (5, 20, None):
+    for wait in (2, 3, 5, 8, 13, 21, None):
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
                 return json.load(r)

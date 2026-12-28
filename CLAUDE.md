@@ -14,7 +14,7 @@ The owner has no coding background. Explain choices in plain words, and say exac
 - `scripts/check_bills.py`: checks bills and studies before they go live
 - `scripts/check_links.py`: weekly broken-link check
 - `.github/workflows/site.yml`: runs the checks and publishes the site
-- `docs/design.md`: how updating works. `docs/weekly-review.md`: Claude's weekly instructions
+- `docs/design.md`: how updating works. `docs/daily-work.md`: Claude's daily instructions
 - `tests/test_update.py`: updater tests. `tests/smoke_test.py`: browser test. Needs `pip install playwright` and `playwright install chromium`
 - `LOVABLE_HANDOFF.md`: prompt for finishing the original Lovable version
 
@@ -44,6 +44,5 @@ Modeled on legislative reference sites such as Congress.gov and LegiScan: search
 `stage` is one of `introduced`, `committee`, `passed-one`, `passed-both`, `law`. Lists are one item per line inside a string. Timeline lines are `date | what happened`. For real bills, `stage`, `status`, `timeline` and the official link come from `status.json`, and a bill shows as expired once its Congress ends. `similar_slugs` holds other bills' `slug` values.
 
 ## Likely next steps, in order
-1. Replace the samples with 10 real bills, starting with the EPIC Act.
-2. Test with five classmates who have a paper due.
-3. Add a database for the editor, email signup and error reports.
+1. Test with five classmates who have a paper due.
+2. Add a database for the editor, email signup and error reports.

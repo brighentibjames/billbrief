@@ -5,14 +5,15 @@ from pathlib import Path
 from update_bills import STATUS, get_json, parse_number
 
 ROOT = Path(__file__).resolve().parent.parent
-TOPICS = {"health", "tax", "energy", "tech", "education"}
+TOPICS = {"health", "tax", "economy", "energy", "tech", "education", "immigration", "elections"}
 TEXT = ["title", "one_sentence_summary", "summary_60s", "what_it_changes", "who_it_affects",
         "arguments_for", "arguments_against", "last_checked"]
 STUDY = ["title", "author", "year", "source_type", "key_finding", "url"]
 
 
 def words(text):
-    plain = unicodedata.normalize("NFKD", re.sub(r"<[^>]+>", "", str(text))).encode("ascii", "ignore").decode()
+    text = re.sub("[\u2010-\u2015]", "-", re.sub(r"<[^>]+>", "", str(text)))   # special hyphens and dashes
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", " ", plain.lower()).strip()
 
 
@@ -24,6 +25,16 @@ def crossref(doi):
         if e.code == 404:
             return None
         raise
+
+
+def crossref_many(dois):
+    """Looks up many DOIs in a few requests, because Crossref refuses rapid single ones."""
+    found = {}
+    for i in range(0, len(dois), 40):
+        query = urllib.parse.urlencode({"rows": 100, "filter": ",".join("doi:" + d for d in dois[i:i + 40])})
+        req = urllib.request.Request("https://api.crossref.org/works?" + query, headers={"User-Agent": "BillBrief"})
+        found.update({w["DOI"].lower(): w for w in get_json(req)["message"]["items"]})
+    return found
 
 
 def study_problem(s, lookup):
@@ -66,7 +77,9 @@ def check(bills, lookup):
 
 if __name__ == "__main__":
     bills = json.loads((ROOT / "bills.json").read_text())
-    problems = check(bills, crossref)
+    links = [s.get("url") or "" for b in bills if not b.get("is_sample") for s in b.get("studies") or []]
+    known = crossref_many(sorted({u.split("doi.org/")[1].lower() for u in links if "doi.org/" in u}))
+    problems = check(bills, lambda doi: known.get(doi.lower()) or crossref(doi))
     for p in problems: print("PROBLEM", p)
     for b in bills:
         for s in [] if b.get("is_sample") else b.get("studies") or []:
