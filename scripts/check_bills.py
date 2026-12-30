@@ -6,7 +6,7 @@ from update_bills import STATUS, get_json, parse_number
 
 ROOT = Path(__file__).resolve().parent.parent
 TOPICS = {"health", "tax", "economy", "energy", "tech", "education", "immigration", "elections"}
-TEXT = ["title", "one_sentence_summary", "summary_60s", "what_it_changes", "who_it_affects",
+TEXT = ["title", "one_sentence_summary", "summary_60s", "research_summary", "what_it_changes", "who_it_affects",
         "arguments_for", "arguments_against", "last_checked"]
 STUDY = ["title", "author", "year", "source_type", "key_finding", "url"]
 
@@ -54,6 +54,19 @@ def study_problem(s, lookup):
     if names and names[0] not in words(s["author"]): return f"has the wrong first author; Crossref says {names[0]!r}"
 
 
+def evidence_problems(b):
+    """Every argument must end with its evidence: "| bill", "| none", or "| Hilton 2020; Roberts 2020"."""
+    keys = [f"{str(s.get('author')).split(',')[0].strip()} {s.get('year')}" for s in b.get("studies") or []]
+    for k in sorted({k for k in keys if keys.count(k) > 1}): yield f"two studies are both called {k!r}, so labels cannot tell them apart"
+    for field in ("arguments_for", "arguments_against"):
+        for line in filter(None, map(str.strip, str(b.get(field) or "").split("\n"))):
+            text, bar, source = line.rpartition("|")
+            if not bar or not text.strip(): yield f"argument has no evidence label: {line!r}"
+            elif source.strip() not in ("bill", "none"):
+                for k in source.split(";"):
+                    if k.strip() not in keys: yield f"argument points to a study that is not listed: {k.strip()!r}"
+
+
 def check(bills, lookup):
     bad, slugs = [], [b.get("slug") for b in bills]
     for b in bills:
@@ -69,6 +82,7 @@ def check(bills, lookup):
         if not re.match(r"https://www\.congress\.gov/bill/\d+", b.get("congress_gov_url") or ""): say("official link must go to the bill's own Congress.gov page")
         try: parse_number(b.get("bill_number"))
         except ValueError as e: say(str(e))
+        for p in evidence_problems(b): say(p)
         for s in b.get("studies") or []:
             problem = study_problem(s, lookup)
             if problem: say(f"study {s.get('title')!r} {problem}")
