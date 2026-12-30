@@ -1,6 +1,6 @@
 # BillBrief
 
-A website that helps college students and policy staff understand U.S. legislation. BillBrief is a placeholder name.
+A website that helps college students and policy staff understand U.S. legislation. The owner chose the name BillBrief on December 30, 2026.
 
 Each bill page has a 60-second summary, what it changes, who it affects, a timeline, the strongest arguments for and against, related studies, similar bills, official links, a last-checked date and citations (APA, MLA, Chicago).
 
