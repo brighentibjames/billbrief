@@ -2,7 +2,7 @@
 
 A website that helps college students and policy staff understand U.S. legislation. The owner chose the name BillBrief on December 30, 2026.
 
-Each bill page has a 60-second summary, what it changes, who it affects, a timeline, the strongest arguments for and against, related studies, similar bills, official links, a last-checked date and citations (APA, MLA, Chicago).
+Each bill page has a 60-second summary, a "What the research says" box, an evidence label on every argument, what it changes, who it affects, a timeline, the strongest arguments for and against, related studies, similar bills, official links, a last-checked date and citations (APA, MLA, Chicago).
 
 The owner has no coding background. Explain choices in plain words, and say exactly what to click or type.
 
@@ -41,7 +41,7 @@ Test, from this folder: `python3 -m unittest discover tests`, `python3 scripts/c
 Modeled on legislative reference sites such as Congress.gov and LegiScan: search strip on every page, side filters with counts, dense tables, underlined links, a facts table and a progress bar on each bill. Square corners, one typeface, no cards, pills, gradients, icons or slogans. Do not copy those sites' logos, seals or names, and keep the "not a government website" line.
 
 ## Data format
-`stage` is one of `introduced`, `committee`, `passed-one`, `passed-both`, `law`. Lists are one item per line inside a string. Timeline lines are `date | what happened`. For real bills, `stage`, `status`, `timeline` and the official link come from `status.json`, and a bill shows as expired once its Congress ends. `similar_slugs` holds other bills' `slug` values.
+`stage` is one of `introduced`, `committee`, `passed-one`, `passed-both`, `law`. Lists are one item per line inside a string. Timeline lines are `date | what happened`. For real bills, `stage`, `status`, `timeline` and the official link come from `status.json`, and a bill shows as expired once its Congress ends. Each argument line is `argument | evidence`, where evidence is `bill` (it states what the bill says), `none`, or listed studies by first author and year, such as `Hilton 2020; Roberts 2020`. `research_summary` fills the research box. `scripts/check_bills.py` rejects a bill without these. `similar_slugs` holds other bills' `slug` values.
 
 ## Likely next steps, in order
 1. Test with five classmates who have a paper due.

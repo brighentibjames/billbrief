@@ -76,14 +76,17 @@ class Check(unittest.TestCase):
     def bill(self, **k):
         b = {**REAL, "title": "EPIC Act", "introduced_year": 2025, "topic": "health", "congress_gov_url": "https://www.congress.gov/bill/119th-congress/senate-bill/832",
              "last_checked": "2026-12-25", "studies": [self.STUDY]}
-        for f in check_bills.TEXT: b[f] = "x"
+        for f in check_bills.TEXT: b[f] = "x | none" if f.startswith("arguments") else "x"
         return {**b, **k}
     def look(self, doi): return {"title": ["Do drug prices matter?"], "author": [{"family": "Roe"}], "issued": {"date-parts": [[2024]]}}
     def test_good(self): self.assertEqual(check_bills.check([self.bill()], self.look), [])
     def test_shipped_file(self):
         # Studies need the internet, so check_bills.py itself checks them. This covers everything else.
-        bills = [{**b, "studies": []} for b in json.loads((ROOT / "bills.json").read_text())]
-        self.assertEqual(check_bills.check(bills, None), [])
+        bills = [b for b in json.loads((ROOT / "bills.json").read_text())]
+        real = check_bills.study_problem
+        check_bills.study_problem = lambda s, lookup: None
+        try: self.assertEqual(check_bills.check(bills, None), [])
+        finally: check_bills.study_problem = real
     def test_bad(self):
         s = self.STUDY
         for b in [self.bill(arguments_against=""), self.bill(topic="nope"), self.bill(similar_slugs="missing"),
@@ -100,6 +103,11 @@ class Check(unittest.TestCase):
         finally: check_bills.get_json = real
         self.assertEqual((len(asked), list(found)), (2, ["10.1/a1"]))
     def test_special_hyphens_match(self): self.assertEqual(check_bills.words("Fentanyl\u2010related"), "fentanyl related")
+    def test_evidence_labels(self):
+        for line, bad in {"A | bill": 0, "A | none": 0, "A | Jane Roe 2024": 0, "A": 1, "A | ": 1, "A | Doe 2020": 1, "A | Jane Roe 2024; Doe 2020": 1, "| none": 1}.items():
+            self.assertEqual(len(check_bills.check([self.bill(arguments_for=line)], self.look)), bad, line)
+        self.assertTrue(list(check_bills.evidence_problems({"studies": [self.STUDY, self.STUDY]})))
+        self.assertEqual(len(check_bills.check([self.bill(research_summary="")], self.look)), 1)
     def test_unknown_doi(self):
         self.assertEqual(len(check_bills.check([self.bill()], lambda d: None)), 1)
 

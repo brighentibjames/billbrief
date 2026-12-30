@@ -30,7 +30,14 @@ Aim for 2 to 4 per bill, including ones that disagree. Search OpenAlex (`https:/
 Write each finding from what you read, with its main limit. If a study does not test the bill itself, say so. Use `https://doi.org/...` links when a DOI exists. Never state who funded a study unless a source says so.
 
 ## 4. Write the entry
-Follow the shape of the entries in `bills.json`. Use plain words, short sentences and a summary of about 100 words. Give each side its strongest case, at about the same length. Say who holds an opinion: "Supporters say". Set `last_checked` to today. Link related bills in `similar_slugs`.
+Follow the shape of the entries in `bills.json`. Use plain words, short sentences and a summary of about 100 words. Give each side its strongest case, at about the same length. Say who holds an opinion: "Supporters say". End every argument with its evidence, as `argument | evidence`:
+- `| Hilton 2020`: a study on the page supports the statement as written. Use the first author and year, and `;` between studies. If only part of the sentence is supported, reword it.
+- `| bill`: the statement only describes what the bill says, and you checked it in the text
+- `| none`: anything else. Never stretch a study to avoid this label
+
+Write `research_summary` in about 50 words: where the studies agree or disagree, and whether any of them tested this bill. If there is no good study, say so.
+
+Set `last_checked` to today. Link related bills in `similar_slugs`.
 
 ## 5. On Mondays, also review
 Compare each real bill with `status.json` and fix wording that is out of date. Pick the 3 bills with the oldest `last_checked`, look for new studies on both sides, and set `last_checked` to today only on bills you reviewed fully.
@@ -38,6 +45,6 @@ Compare each real bill with `status.json` and fix wording that is out of date. P
 ## 6. Check and propose
 - Run `python3 -m unittest discover tests`, `python3 scripts/check_bills.py` and `python3 tests/smoke_test.py`. Fix every problem.
 - Never edit `status.json`. Never push to `main`. Never merge.
-- Open one pull request titled "New bills and updates", or update the one that is open. For each bill, list each study with its link, the sentence that supports the finding, and which side it helps. List what you could not check.
+- Open one pull request titled "New bills and updates", or update the one that is open. For each bill, list each study with its link, the sentence that supports the finding, which side it helps, and which arguments it is attached to. List what you could not check.
 - If `gh pr create` is refused, use `gh api repos/brighentibjames/billbrief/pulls -f title=... -f head=... -f base=main -F body=@file`.
 - Reply in 2 or 3 plain sentences: what was added, and that the owner clicks **Merge pull request**, then **Confirm merge**, to publish it. If nothing changed, reply in one line.
