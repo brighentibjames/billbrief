@@ -25,7 +25,7 @@ Test, from this folder: `python3 -m unittest discover tests`, `python3 scripts/c
 
 ## Known limits
 - The bill editor saves through `window.claude` storage, which exists only on claude.ai. Anywhere else the editor opens but cannot save. Until a database is added, change bills in `bills.json`.
-- "Report an error" copies text. It does not send anything.
+- "Report an error" shows the owner's email address. The owner asked for it to be public there.
 - There is no email signup.
 
 ## Content rules
@@ -45,4 +45,4 @@ Modeled on legislative reference sites such as Congress.gov and LegiScan: search
 
 ## Likely next steps, in order
 1. Test with five classmates who have a paper due.
-2. Add a database for the editor, email signup and error reports.
+2. Add a database for the editor and email signup.

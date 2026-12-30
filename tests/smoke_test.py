@@ -43,6 +43,7 @@ with sync_playwright() as p:
     same(c.evaluate("document.documentElement.scrollWidth"), 360, "bill page fits a phone")
     c.goto(URL + "#home"); rows.first.wait_for()
     same(c.evaluate("document.documentElement.scrollWidth"), 360, "home page fits a phone")
+    c.goto(URL + "#report"); same(c.locator("main a[href^='mailto:']").count(), 1, "error page shows an email link")
     c.goto(URL + "#editor"); c.click("#new")
     for k, v in {"title": "My <b>Test</b> Act", "bill_number": "H.R. 9", "introduced_year": "2025", "one_sentence_summary": "x", "congress_gov_url": "https://www.congress.gov/"}.items(): c.fill("#f-" + k, v)
     c.click("#save"); c.wait_for_url("**#bill-*"); c.wait_for_selector("#cites")
